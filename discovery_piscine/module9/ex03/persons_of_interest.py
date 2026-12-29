@@ -2,10 +2,14 @@
 
 
 def famous_births(figures: dict[str, int]) -> None:
+    
+    sorted_figures = dict(
+        sorted(figures.items(), key=lambda x: x[1]["date_of_birth"])
+    )
+    for keys in sorted_figures.keys():
 
-    for keys in figures.keys():
-
-        info = figures[keys]
+        info = sorted_figures[keys]
+       
         print(f"{info["name"]} is a great scientist born in {info["date_of_birth"]}.")
 
 
